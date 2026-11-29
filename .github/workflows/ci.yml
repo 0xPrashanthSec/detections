@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Ruff (scripts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: ruff check --output-format=github scripts
+      - run: ruff format --check scripts
+
+  pytest:
+    name: Pytest (harness self-tests)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          zircolite: "true"
+      - run: pytest
+
+  sigma-check:
+    name: sigma check
+    needs: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Validate rules (fail on any issue)
+        run: |
+          sigma check --fail-on-error --fail-on-issues rules/ \
+            || { echo "::error::sigma check reported issues - fix the rules listed above"; exit 1; }
+
+  convert:
+    name: Convert to KQL + ES|QL
+    needs: sigma-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Convert each rule (kusto+microsoft_xdr, esql+ecs_windows)
+        run: ./scripts/convert.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: queries
+          path: |
+            out/kql/
+            out/esql/
+          if-no-files-found: error
+
+  fixtures:
+    name: Fixture tests (TP fires / FP silent)
+    needs: convert
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          zircolite: "true"
+      - run: python scripts/run_tests.py
+
+  coverage:
+    name: ATT&CK coverage layer
+    needs: fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Generate layer + rule index
+        run: python scripts/coverage.py --update-readme README.md
+      - name: Committed coverage is up to date
+        run: |
+          if [ -n "$(git status --porcelain README.md docs/coverage/)" ]; then
+            git status --porcelain README.md docs/coverage/; git diff README.md docs/coverage/
+            echo "::error::Coverage is stale - run: python scripts/coverage.py --update-readme README.md and commit"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attack-navigator-layer
+          path: docs/coverage/
+          if-no-files-found: error

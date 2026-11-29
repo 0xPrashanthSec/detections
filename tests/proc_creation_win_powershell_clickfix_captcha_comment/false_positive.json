@@ -1,0 +1,258 @@
+[
+  {
+    "_fixture_note": "synthetic - replace with lab capture",
+    "Event": {
+      "System": {
+        "Provider": {
+          "#attributes": {
+            "Name": "Microsoft-Windows-Sysmon",
+            "Guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}"
+          }
+        },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Keywords": "0x8000000000000000",
+        "TimeCreated": {
+          "#attributes": {
+            "SystemTime": "2026-11-01T12:00:00.100000Z"
+          }
+        },
+        "EventRecordID": 1010,
+        "Correlation": null,
+        "Execution": {
+          "#attributes": {
+            "ProcessID": 3140,
+            "ThreadID": 4412
+          }
+        },
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "LAB-WIN11",
+        "Security": {
+          "#attributes": {
+            "UserID": "S-1-5-18"
+          }
+        }
+      },
+      "EventData": {
+        "RuleName": "-",
+        "UtcTime": "2026-11-01 12:00:00.100",
+        "ProcessGuid": "{7c1e5a2b-1b59-6a1f-0000-000000001b59}",
+        "ProcessId": 7001,
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "FileVersion": "10.0.26100.1 (WinBuild.160101.0800)",
+        "Description": "Windows PowerShell",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "PowerShell.EXE",
+        "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\Scripts\\Get-DiskReport.ps1",
+        "CurrentDirectory": "C:\\Users\\labuser\\",
+        "User": "LAB-WIN11\\labuser",
+        "LogonGuid": "{7c1e5a2b-0000-6a1f-0000-0000deadbeef}",
+        "LogonId": "0x3e7a1",
+        "TerminalSessionId": 1,
+        "IntegrityLevel": "High",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+        "ParentProcessGuid": "{7c1e5a2b-12d4-6a1f-0000-0000000012d4}",
+        "ParentProcessId": 4820,
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+        "ParentUser": "LAB-WIN11\\labuser"
+      }
+    }
+  },
+  {
+    "_fixture_note": "synthetic - replace with lab capture",
+    "Event": {
+      "System": {
+        "Provider": {
+          "#attributes": {
+            "Name": "Microsoft-Windows-Sysmon",
+            "Guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}"
+          }
+        },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Keywords": "0x8000000000000000",
+        "TimeCreated": {
+          "#attributes": {
+            "SystemTime": "2026-11-01T12:05:00.100000Z"
+          }
+        },
+        "EventRecordID": 1011,
+        "Correlation": null,
+        "Execution": {
+          "#attributes": {
+            "ProcessID": 3140,
+            "ThreadID": 4412
+          }
+        },
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "LAB-WIN11",
+        "Security": {
+          "#attributes": {
+            "UserID": "S-1-5-18"
+          }
+        }
+      },
+      "EventData": {
+        "RuleName": "-",
+        "UtcTime": "2026-11-01 12:05:00.100",
+        "ProcessGuid": "{7c1e5a2b-1b5a-6a1f-0000-000000001b5a}",
+        "ProcessId": 7002,
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "FileVersion": "10.0.26100.1 (WinBuild.160101.0800)",
+        "Description": "Windows PowerShell",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "PowerShell.EXE",
+        "CommandLine": "powershell.exe -WindowStyle Hidden -NoProfile -File C:\\ProgramData\\LabTools\\inventory.ps1",
+        "CurrentDirectory": "C:\\Windows\\system32\\",
+        "User": "LAB-WIN11\\labuser",
+        "LogonGuid": "{7c1e5a2b-0000-6a1f-0000-0000deadbeef}",
+        "LogonId": "0x3e7a1",
+        "TerminalSessionId": 1,
+        "IntegrityLevel": "System",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+        "ParentProcessGuid": "{7c1e5a2b-056c-6a1f-0000-00000000056c}",
+        "ParentProcessId": 1388,
+        "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+        "ParentCommandLine": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule",
+        "ParentUser": "LAB-WIN11\\labuser"
+      }
+    }
+  },
+  {
+    "_fixture_note": "synthetic - replace with lab capture",
+    "Event": {
+      "System": {
+        "Provider": {
+          "#attributes": {
+            "Name": "Microsoft-Windows-Sysmon",
+            "Guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}"
+          }
+        },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Keywords": "0x8000000000000000",
+        "TimeCreated": {
+          "#attributes": {
+            "SystemTime": "2026-11-01T12:10:00.100000Z"
+          }
+        },
+        "EventRecordID": 1012,
+        "Correlation": null,
+        "Execution": {
+          "#attributes": {
+            "ProcessID": 3140,
+            "ThreadID": 4412
+          }
+        },
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "LAB-WIN11",
+        "Security": {
+          "#attributes": {
+            "UserID": "S-1-5-18"
+          }
+        }
+      },
+      "EventData": {
+        "RuleName": "-",
+        "UtcTime": "2026-11-01 12:10:00.100",
+        "ProcessGuid": "{7c1e5a2b-1b5b-6a1f-0000-000000001b5b}",
+        "ProcessId": 7003,
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "FileVersion": "10.0.26100.1 (WinBuild.160101.0800)",
+        "Description": "Windows PowerShell",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "PowerShell.EXE",
+        "CommandLine": "powershell.exe -NoProfile -Command \"Get-AuthenticodeSignature C:\\Tools\\setup.exe\" # verify signature before install",
+        "CurrentDirectory": "C:\\Users\\labuser\\",
+        "User": "LAB-WIN11\\labuser",
+        "LogonGuid": "{7c1e5a2b-0000-6a1f-0000-0000deadbeef}",
+        "LogonId": "0x3e7a1",
+        "TerminalSessionId": 1,
+        "IntegrityLevel": "High",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+        "ParentProcessGuid": "{7c1e5a2b-12d4-6a1f-0000-0000000012d4}",
+        "ParentProcessId": 4820,
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+        "ParentUser": "LAB-WIN11\\labuser"
+      }
+    }
+  },
+  {
+    "_fixture_note": "synthetic - replace with lab capture",
+    "Event": {
+      "System": {
+        "Provider": {
+          "#attributes": {
+            "Name": "Microsoft-Windows-Sysmon",
+            "Guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}"
+          }
+        },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Keywords": "0x8000000000000000",
+        "TimeCreated": {
+          "#attributes": {
+            "SystemTime": "2026-11-01T12:15:00.100000Z"
+          }
+        },
+        "EventRecordID": 1013,
+        "Correlation": null,
+        "Execution": {
+          "#attributes": {
+            "ProcessID": 3140,
+            "ThreadID": 4412
+          }
+        },
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "LAB-WIN11",
+        "Security": {
+          "#attributes": {
+            "UserID": "S-1-5-18"
+          }
+        }
+      },
+      "EventData": {
+        "RuleName": "-",
+        "UtcTime": "2026-11-01 12:15:00.100",
+        "ProcessGuid": "{7c1e5a2b-1b5c-6a1f-0000-000000001b5c}",
+        "ProcessId": 7004,
+        "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "FileVersion": "10.0.26100.1 (WinBuild.160101.0800)",
+        "Description": "pwsh",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "pwsh.dll",
+        "CommandLine": "\"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoLogo -Command \"Test-Connection 192.0.2.10 -Count 2\"",
+        "CurrentDirectory": "C:\\Users\\labuser\\",
+        "User": "LAB-WIN11\\labuser",
+        "LogonGuid": "{7c1e5a2b-0000-6a1f-0000-0000deadbeef}",
+        "LogonId": "0x3e7a1",
+        "TerminalSessionId": 1,
+        "IntegrityLevel": "Medium",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+        "ParentProcessGuid": "{7c1e5a2b-12d4-6a1f-0000-0000000012d4}",
+        "ParentProcessId": 4820,
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+        "ParentUser": "LAB-WIN11\\labuser"
+      }
+    }
+  }
+]

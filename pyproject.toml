@@ -1,0 +1,45 @@
+[project]
+name = "detections"
+version = "0.1.0"
+description = "Detection-as-code: Sigma rules linted, converted to KQL and ES|QL, and tested against attack and benign logs."
+requires-python = ">=3.12"
+# Pinned to the exact versions verified with `sigma list targets` / `sigma list pipelines`:
+#   kusto + microsoft_xdr   -> KQL (Defender XDR / Sentinel)
+#   esql  + ecs_windows     -> ES|QL (Elastic, ECS)
+dependencies = [
+    "sigma-cli==3.1.0",
+    "pySigma==1.5.1",
+    "pySigma-backend-kusto==1.0.1",
+    "pySigma-backend-elasticsearch==2.1.1",
+    "PyYAML==6.0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.6",
+    "pytest==9.2.0",
+]
+
+# Not a distributable package: install deps only with `pip install -e ".[dev]"`.
+[tool.setuptools]
+py-modules = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "D", "ANN", "SIM", "RUF"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/tests/*" = ["D", "ANN"]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]
+pythonpath = ["scripts"]
+addopts = "-ra"
+
+[tool.ruff.lint.isort]
+known-first-party = ["run_tests", "coverage", "new_rule", "evtx_to_fixture", "conftest"]

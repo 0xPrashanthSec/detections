@@ -1,0 +1,64 @@
+title: ClickFix Suspicious Command Written To RunMRU
+id: 4289a743-70db-4125-b112-83b7bfc8d874
+related:
+    - id: a7df0e9e-91a5-459a-a003-4cde67c2ff5d
+      type: similar
+    - id: f5fe36cf-f1ec-4c23-903d-09a3110f6bbb
+      type: similar
+status: experimental
+description: |
+    Detects a command typed into the Windows Run dialog (Win+R) that is recorded in the RunMRU
+    key and contains a script interpreter, LOLBin downloader, hidden-window flag or fake
+    CAPTCHA "verification" comment. This is the ClickFix / fake CAPTCHA lure pattern, where a
+    web page puts a command on the clipboard and tells the user to paste it into Run.
+    Unlike the related SigmaHQ rules it does not require a URL or a PowerShell-only payload.
+references:
+    - https://attack.mitre.org/techniques/T1204/004/
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1204.004/T1204.004.md
+author: Saiprashanth Pulisetti
+date: 2026-11-29
+tags:
+    - attack.execution
+    - attack.t1204.004
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection_key:
+        TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU'
+        # Every Run-dialog entry ends in "\1"; MRUList (ordering letters, e.g. "cmdab") never does.
+        # Done on the data, not the value name, so it also works where key and value are split (XDR).
+        Details|endswith: '\1'
+    selection_payload_interpreter:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'curl'
+            - 'cmd'
+    selection_payload_hidden:
+        Details|contains|windash:
+            - ' -w hidden'
+            - ' -windowstyle hidden'
+    selection_payload_lure:
+        Details|contains:
+            - 'captcha'
+            - 'verif'
+            - 'robot'
+    filter_optional_bare_shell:
+        # An admin opening a plain shell from Win+R is routine, not a ClickFix payload
+        Details:
+            - 'cmd\1'
+            - 'cmd.exe\1'
+            - 'powershell\1'
+            - 'powershell.exe\1'
+            - 'pwsh\1'
+            - 'pwsh.exe\1'
+    condition: selection_key and 1 of selection_payload_* and not 1 of filter_optional_*
+falsepositives:
+    - Administrators and help-desk staff who launch one-liners from Win+R with arguments
+      (e.g. "cmd /c ipconfig /all", "powershell -c Get-Service"). Bare "cmd" / "powershell"
+      entries are filtered; anything with arguments is still alerted on, so tune per
+      environment by user group rather than by command.
+    - Developers running "curl" against internal endpoints from the Run dialog.
+level: medium

@@ -1,0 +1,17 @@
+# Virtualenvs and vendored tools
+.venv/
+venv/
+.tools/
+
+# Build / CI outputs
+out/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+zircolite.log
+detected_events.json
+
+# Raw event logs: never commit, except fixtures under tests/
+*.evtx
+!tests/**/*.evtx

@@ -1,0 +1,60 @@
+title: ClickFix PowerShell Hidden Window With Fake CAPTCHA Comment
+id: 875a7681-073f-4b18-94a0-28a3da846336
+related:
+    - id: d487ed4a-fd24-436d-a0b2-f4e95f7b2635
+      type: similar
+status: experimental
+description: |
+    Detects PowerShell started with a hidden window whose command line also carries a "#"
+    comment with CAPTCHA / verification / robot wording. ClickFix lures append text such as
+    "# I am not a robot - reCAPTCHA Verification ID 4721" so that only the comment is visible
+    in the Run dialog, while the hidden-window payload runs. Unlike the related SigmaHQ rule
+    this does not depend on explorer.exe being the parent, so it also catches the
+    "cmd.exe /c powershell ..." chain.
+references:
+    - https://attack.mitre.org/techniques/T1204/004/
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1204.004/T1204.004.md
+author: Saiprashanth Pulisetti
+date: 2026-11-29
+tags:
+    - attack.execution
+    - attack.t1204.004
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_hidden:
+        # PowerShell accepts any unambiguous prefix of -WindowStyle
+        CommandLine|contains|windash:
+            - ' -w hidden'
+            - ' -wi hidden'
+            - ' -win hidden'
+            - ' -wind hidden'
+            - ' -windo hidden'
+            - ' -window hidden'
+            - ' -windows hidden'
+            - ' -windowst hidden'
+            - ' -windowsty hidden'
+            - ' -windowstyl hidden'
+            - ' -windowstyle hidden'
+    selection_comment:
+        CommandLine|contains: '#'
+    selection_lure:
+        CommandLine|contains:
+            - 'captcha'
+            - 'verif'
+            - 'robot'
+    condition: all of selection_*
+falsepositives:
+    - Management or RMM agents that launch hidden PowerShell with an inline "#" comment that
+      happens to mention verification (e.g. "# verify backup"). Inline comments in -Command
+      strings are uncommon in vendor tooling; confirm the parent process and allowlist by
+      parent image plus signer rather than by command line.
+level: high
